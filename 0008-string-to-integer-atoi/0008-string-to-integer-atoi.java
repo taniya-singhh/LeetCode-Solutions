@@ -2,42 +2,34 @@ class Solution {
     public int myAtoi(String s) {
         int i = 0;
         int n = s.length();
+        int sign = 1;
+        int result = 0;
 
-        // 1. Skip leading spaces
+        // Step 1: Skip leading spaces
         while (i < n && s.charAt(i) == ' ') {
             i++;
         }
 
-        // 2. Check sign
-        int sign = 1;
-
-        if (i < n && s.charAt(i) == '-') {
-            sign = -1;
-            i++;
-        } else if (i < n && s.charAt(i) == '+') {
+        // Step 2: Check sign
+        if (i < n && (s.charAt(i) == '+' || s.charAt(i) == '-')) {
+            sign = (s.charAt(i) == '-') ? -1 : 1;
             i++;
         }
 
-        // 3. Read digits
-        long result = 0;
-
-        while (i < n && Character.isDigit(s.charAt(i))) {
+        // Step 3: Read digits
+        while (i < n && s.charAt(i) >= '0' && s.charAt(i) <= '9') {
             int digit = s.charAt(i) - '0';
 
+            // Step 4: Check overflow
+            if (result > Integer.MAX_VALUE / 10 ||
+                (result == Integer.MAX_VALUE / 10 && digit > 7)) {
+                return sign == 1 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+            }
+
             result = result * 10 + digit;
-
-            // 4. Check overflow
-            if (result * sign > Integer.MAX_VALUE) {
-                return Integer.MAX_VALUE;
-            }
-
-            if (result * sign < Integer.MIN_VALUE) {
-                return Integer.MIN_VALUE;
-            }
-
             i++;
         }
 
-        return (int)(result * sign);
+        return result * sign;
     }
 }
