@@ -1,6 +1,6 @@
 class Solution {
     public int countPyramids(int[][] grid) {
-        return count(grid, 0, 1) + count(grid, grid.length - 1, -1);
+        return   count(grid, 0, 1) + count(grid, grid.length - 1, -1);
     }
 
     private int count(int[][] grid, int start, int step) {
